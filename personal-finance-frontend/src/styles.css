@@ -1,0 +1,355 @@
+/* ======= PREMIUM MULTI-COLOR DARK FINTECH THEME ======= */
+
+:root {
+  --bg-main: #0c1220;           
+  --bg-card-1: #112031;         
+  --bg-card-2: #1d2b3a;         
+  --bg-card-3: #132c24;         
+
+  --bg-section: #152238;        
+  --bg-glass: rgba(255,255,255,0.05);
+
+  --primary: #3ab0ff;           
+  --primary-hover: #288be0;
+
+  --success: #1dd1a1;           
+  --danger: #ff4d4d;
+
+  --text-main: #eaf0ff;
+  --text-muted: #b8c1d1;
+}
+
+/* GENERAL */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 2rem;
+}
+
+/* CARD BASE */
+.card {
+  padding: 1.6rem;
+  border-radius: 1rem;
+  margin: 1rem 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SUMMARY CARDS UNIQUE COLORS ===== */
+.summary-card-1 { background: var(--bg-card-1); }
+.summary-card-2 { background: var(--bg-card-2); }
+.summary-card-3 { background: var(--bg-card-3); }
+
+/* GRID */
+.grid { display: grid; gap: 1.2rem; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* INPUTS + SELECT */
+.input, select, textarea {
+  background: #1d293b;
+  color: white;
+  padding: 0.7rem;
+  border: 1px solid #2f3b50;
+  border-radius: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 5px var(--primary);
+}
+
+/* BUTTONS */
+.btn {
+  padding: 0.65rem 1.2rem;
+  border-radius: 0.6rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid #4b5568;
+}
+.btn-outline:hover { background: #1e2a3a; }
+
+.btn-danger { background: var(--danger); color: white; }
+
+/* SPECIAL SECTIONS */
+.section-box {
+  background: var(--bg-section);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+
+/* TABLE */
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; color: var(--text-main); }
+th, td { padding: 0.8rem; border-bottom: 1px solid #2a3344; }
+th { color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; }
+
+/* =========================================
+   FIX GLOBAL SCROLL ISSUE
+========================================= */
+body {
+  overflow-x: hidden !important;
+}
+
+/* ===================== PREMIUM NAVBAR ===================== */
+
+/* ===================== FIXED PREMIUM NAVBAR ===================== */
+
+.navbar {
+  background: #07101c;        /* darker blue-black for RR logo */
+  padding: 0.4rem 0;          /* ⭐ a bit more breathing space */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  overflow: hidden;           /* ⭐ prevents logo from going outside */
+}
+
+/* CONTAINER */
+.nav-container {
+  width: 100%;
+  padding: 0 1.5rem;          /* ⭐ balanced padding, no cropping */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 70px;               /* ⭐ keeps navbar and logo same height */
+}
+
+/* LEFT LOGO SECTION */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  margin-left: 0;
+}
+
+/* FINAL RR LOGO SIZE */
+.logo-img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.4));
+  transition: 0.25s ease-in-out;   /* ⭐ smoother animation */
+}
+
+.logo-img:hover {
+  transform: scale(1.08);          /* ⭐ premium hover */
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+}
+
+/* PREMIUM TITLE TEXT */
+.nav-logo-text {
+  font-size: 1.9rem;
+  font-weight: 800;
+
+  /* NEW ELEGANT GOLD GRADIENT */
+  background: linear-gradient(90deg, #d4af37, #ffffff, #d4af37);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  letter-spacing: 1.2px;
+  white-space: nowrap;             /* ⭐ prevents wrapping */
+}
+
+/* RIGHT SIDE */
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 1.5rem;           /* ⭐ fixes logout escaping */
+}
+
+.nav-user {
+  color: #c7d7ff;
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;             /* ⭐ keeps text in single line */
+}
+
+.nav-logout-btn {
+  background: #ff6b6b;
+  padding: 0.45rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.92rem;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.nav-logout-btn:hover {
+  background: #ff4c4c;
+  transform: translateY(-1px);
+  box-shadow: 0 0 10px rgba(255, 76, 76, 0.6);
+}
+
+
+
+/* ============ PREMIUM TRANSACTION FORM ============ */
+
+.transaction-form {
+  background: var(--bg-section);
+  padding: 1.8rem;
+  border-radius: 1.2rem;
+  margin-top: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+
+.transaction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.transaction-grid textarea {
+  grid-column: span 2;
+  min-height: 90px;
+  resize: none;
+}
+
+/* Add button */
+.transaction-form .btn-primary {
+  margin-top: 1rem;
+  width: 120px;
+  font-size: 1rem;
+}
+
+/* =================== LOGIN + REGISTER WITH BACKGROUND IMAGE =================== */
+
+.login-bg {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+    url("https://images.unsplash.com/photo-1579621970588-a35d0e7ab9b6?q=80&w=1600&auto=format&fit=crop");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* GLASS CARD */
+.login-card {
+  width: 380px;
+  background: rgba(255,255,255,0.10);
+  padding: 2.2rem;
+  border-radius: 1.2rem;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+/* Animation */
+.animate-card { animation: popUp 0.6s ease; }
+
+@keyframes popUp {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* AUTH INPUTS */
+.auth-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #e6f1ff;
+  margin-bottom: 1.5rem;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  border: none;
+  background: rgba(0,0,0,0.45);
+  color: white;
+  outline: none;
+  font-size: 1rem;
+}
+
+.auth-input:focus {
+  border: 1px solid #3ab0ff;
+  box-shadow: 0 0 8px rgba(58,176,255,0.7);
+}
+
+/* AUTH BUTTON */
+.auth-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background: #3ab0ff;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 0.5rem;
+}
+
+.auth-btn:hover {
+  background: #1f7fce;
+  transform: translateY(-2px);
+}
+
+/* AUTH LINKS */
+.auth-error {
+  color: #ff4d4d;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.auth-link {
+  margin-top: 1rem;
+  text-align: center;
+  color: #dddddd;
+}
+
+.auth-link a {
+  color: #3ab0ff;
+  text-decoration: none;
+}
+.auth-link a:hover { text-decoration: underline; }
+
+/* ===== REGISTER FORM GRID FIX ===== */
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+.field-box { display: flex; flex-direction: column; }
+.full-width { grid-column: span 2; }
